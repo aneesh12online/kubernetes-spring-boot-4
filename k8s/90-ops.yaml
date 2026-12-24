@@ -79,6 +79,8 @@ spec:
             - name: http
               containerPort: 8080
           env:
+            - name: JAVA_TOOL_OPTIONS
+              value: "-XX:MaxRAMPercentage=50 -XX:+ExitOnOutOfMemoryError"
             - name: SPRING_CONFIG_IMPORT
               value: "kubernetes:"
             - name: SPRING_CLOUD_KUBERNETES_RELOAD_ENABLED

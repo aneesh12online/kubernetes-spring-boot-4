@@ -113,3 +113,27 @@ spec:
               app.kubernetes.io/name: postgres
       ports:
         - {protocol: TCP, port: 5432}
+---
+# Prometheus in the lab namespace may read the metrics of the web services.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-prometheus
+  namespace: shopkube
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values: [orders, catalog]
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: lab
+          podSelector:
+            matchLabels:
+              app: prometheus
+      ports:
+        - {protocol: TCP, port: 8080}

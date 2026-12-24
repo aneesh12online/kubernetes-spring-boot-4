@@ -6,7 +6,8 @@ image:
 replicas: 2
 
 # Plain environment variables. Spring Boot maps them to properties.
-env: {}
+env:
+  JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=50 -XX:+ExitOnOutOfMemoryError"
 # Environment variables read from existing Secrets: NAME: {secret: s, key: k}
 envFromSecret: {}
 

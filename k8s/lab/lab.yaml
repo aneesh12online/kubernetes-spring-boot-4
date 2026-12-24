@@ -18,6 +18,7 @@ spec:
     metadata:
       labels:
         app: lab
+        app.kubernetes.io/name: lab
     spec:
       terminationGracePeriodSeconds: 30
       containers:

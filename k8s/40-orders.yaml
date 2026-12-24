@@ -41,6 +41,8 @@ spec:
             - name: http
               containerPort: 8080
           env:
+            - name: JAVA_TOOL_OPTIONS
+              value: "-XX:MaxRAMPercentage=50 -XX:+ExitOnOutOfMemoryError"
             - name: ORDERS_CATALOG_URL
               value: http://catalog
             - name: SPRING_FLYWAY_ENABLED

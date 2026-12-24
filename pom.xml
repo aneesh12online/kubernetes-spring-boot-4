@@ -22,5 +22,6 @@
     <module>shopkube-report</module>
     <module>shopkube-lab</module>
     <module>shopkube-ops</module>
+    <module>manifest-tests</module>
   </modules>
 </project>
