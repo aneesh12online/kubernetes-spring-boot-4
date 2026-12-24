@@ -1,0 +1,47 @@
+# For experiments only. Kept outside the shopkube namespace on purpose.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab
+  namespace: lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: lab
+  template:
+    metadata:
+      labels:
+        app: lab
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: lab
+          image: shopkube-lab:1.0.0
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: http}
+            periodSeconds: 2
+          resources:
+            requests: {cpu: 200m, memory: 512Mi}
+            limits: {memory: 512Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lab
+  namespace: lab
+spec:
+  selector:
+    app: lab
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

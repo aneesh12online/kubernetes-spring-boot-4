@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: shopkube-ops
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

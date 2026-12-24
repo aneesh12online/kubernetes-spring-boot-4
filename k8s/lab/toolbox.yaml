@@ -1,0 +1,24 @@
+# A pod with curl, for looking around:  kubectl -n shopkube exec -it toolbox -- sh
+apiVersion: v1
+kind: Pod
+metadata:
+  name: toolbox
+  namespace: shopkube
+  labels:
+    app.kubernetes.io/name: toolbox
+spec:
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 1
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 100
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: curl
+      image: curlimages/curl:8.17.0
+      command: ["sleep", "infinity"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]

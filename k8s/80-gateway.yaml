@@ -1,0 +1,37 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: envoy
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: shop
+  namespace: shopkube
+spec:
+  gatewayClassName: envoy
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      hostname: shop.example.com
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: orders
+  namespace: shopkube
+spec:
+  parentRefs:
+    - name: shop
+  hostnames: ["shop.example.com"]
+  rules:
+    - matches:
+        - path: {type: PathPrefix, value: /api/orders}
+      timeouts:
+        request: 10s
+      backendRefs:
+        - name: orders
+          port: 80

@@ -1,0 +1,8 @@
+image:
+  repository: shopkube-catalog
+config:
+  catalog:
+    source: helm
+    products:
+      - {sku: MUG-01, name: Spring mug, price: 12.50}
+      - {sku: TEE-01, name: Kube T-shirt, price: 24.00}

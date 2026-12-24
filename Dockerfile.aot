@@ -1,0 +1,19 @@
+# As Dockerfile, plus an AOT cache made by one training run at build time.
+# The service must be able to start without a database for this simple form.
+FROM eclipse-temurin:25-jre AS extract
+ARG APP
+WORKDIR /build
+COPY ${APP}/target/${APP}.jar application.jar
+RUN java -Djarmode=tools -jar application.jar extract --layers --destination layers
+
+FROM eclipse-temurin:25-jre
+WORKDIR /app
+COPY --from=extract /build/layers/dependencies/ ./
+COPY --from=extract /build/layers/spring-boot-loader/ ./
+COPY --from=extract /build/layers/snapshot-dependencies/ ./
+COPY --from=extract /build/layers/application/ ./
+RUN java -XX:AOTCacheOutput=application.aot -Dspring.context.exit=onRefresh \
+         -jar application.jar
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["java", "-XX:AOTCache=application.aot", "-jar", "application.jar"]

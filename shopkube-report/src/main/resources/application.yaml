@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: shopkube-report
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop
+    username: shop
+    password: shop
+    hikari:
+      maximum-pool-size: 1

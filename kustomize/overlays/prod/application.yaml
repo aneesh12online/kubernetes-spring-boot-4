@@ -1,0 +1,5 @@
+catalog:
+  source: kustomize-prod
+  products:
+    - {sku: MUG-01, name: Spring mug, price: 13.90}
+    - {sku: TEE-01, name: Kube T-shirt, price: 26.00}

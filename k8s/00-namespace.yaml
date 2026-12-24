@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shopkube
+  labels:
+    # Reject pods that do not meet the strictest built-in security profile
+    pod-security.kubernetes.io/enforce: restricted

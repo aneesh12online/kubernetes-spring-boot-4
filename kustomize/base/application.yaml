@@ -1,0 +1,4 @@
+catalog:
+  source: kustomize-base
+  products:
+    - {sku: MUG-01, name: Spring mug, price: 12.50}

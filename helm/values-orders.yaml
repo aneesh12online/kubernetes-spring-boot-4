@@ -1,0 +1,11 @@
+image:
+  repository: shopkube-orders
+env:
+  ORDERS_CATALOG_URL: http://catalog
+  SPRING_FLYWAY_ENABLED: "false"
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/shop
+envFromSecret:
+  SPRING_DATASOURCE_USERNAME: {secret: shop-db, key: username}
+  SPRING_DATASOURCE_PASSWORD: {secret: shop-db, key: password}
+autoscaling:
+  enabled: true

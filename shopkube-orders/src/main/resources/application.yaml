@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: shopkube-orders
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop
+    username: shop
+    password: shop
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 3000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  http:
+    clients:
+      connect-timeout: 1s
+      read-timeout: 2s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+orders:
+  catalog-url: http://localhost:8081

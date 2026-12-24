@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: shopkube-catalog
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+catalog:
+  source: packaged
+  products:
+    - sku: MUG-01
+      name: Spring mug
+      price: 12.50
+    - sku: TEE-01
+      name: Kube T-shirt
+      price: 24.00
